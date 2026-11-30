@@ -530,6 +530,21 @@ def _datekey(d):
     return int((d or "0000-00-00").replace("-", ""))
 
 
+def rarity_why(total):
+    """Card line for an iNaturalist species in the notable feed."""
+    return (f"{total:,} research-grade record{'s' if total != 1 else ''} "
+            "in New York City, all years")
+
+
+def ebird_why(borough, n_bor):
+    """Card line for an eBird-flagged bird in the notable feed."""
+    why = ("Flagged by eBird's filters for " + (borough or "this county")
+           + ": a scarce bird, an off-season date or a high count")
+    if n_bor > 1:
+        why += f". Also flagged in {n_bor - 1} other borough" + ("s" if n_bor > 2 else "")
+    return why
+
+
 def build_notable(census, points, ebird_points):
     """Rarity, judged by the source that can actually judge it.
 
@@ -559,17 +574,17 @@ def build_notable(census, points, ebird_points):
             continue
         # Rarity: fewer all-time NYC records => more notable.
         if total <= 25:
-            tier, why = 3, f"Only {total} research-grade record{'s' if total != 1 else ''} in NYC, ever"
+            tier = 3
         elif total <= 100:
-            tier, why = 2, f"Uncommon in NYC ({total} all-time records)"
+            tier = 2
         elif total <= 400:
-            tier, why = 1, f"Not often reported ({total} all-time records)"
+            tier = 1
         else:
             continue  # common species aren't "notable"
         item = dict(p)
         item["total"] = total
         item["tier"] = tier
-        item["why"] = why
+        item["why"] = rarity_why(total)
         items.append(item)
     # Rarest first, then most recent.
     items.sort(key=lambda x: (-x["tier"], x["total"], x["date"] or ""), reverse=False)
@@ -600,11 +615,7 @@ def build_notable(census, points, ebird_points):
         item["tier"] = 2
         item["tierLabel"] = "Unexpected"
         item["total"] = None
-        item["why"] = ("Outside what eBird expects in "
-                       + (b.get("borough") or "this county")
-                       + " right now, whether that is scarcity, an off-season date or an odd count"
-                       + ("" if n_bor == 1 else f"; also flagged in {n_bor - 1} other borough"
-                          + ("s" if n_bor > 2 else "")))
+        item["why"] = ebird_why(b.get("borough"), n_bor)
         items.append(item)
     if birds:
         print(f"  {len(birds)} bird species carried in from eBird's flagged list")
