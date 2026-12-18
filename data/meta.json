@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-17T17:26:09+00:00",
+  "built": "2026-12-18T17:01:23+00:00",
   "recent_days": 120,
   "map_days": 365,
   "totals": {
@@ -12,12 +12,12 @@
       "reptiles": 45,
       "amphibians": 18
     },
-    "map_points": 13672,
-    "ebird_points": 713,
+    "map_points": 13683,
+    "ebird_points": 710,
     "ebird_species": 202,
-    "ebird_notable": 285,
-    "recent_points": 4596,
-    "notable": 49,
+    "ebird_notable": 281,
+    "recent_points": 4597,
+    "notable": 48,
     "ranger_responses": 9464
   },
   "ebird_days": 30,
